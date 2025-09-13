@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h4>Edit Transaction</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('transactions.edit_transaction', id=transaction.id) }}">
+                    <div class="mb-3">
+                        <label for="type" class="form-label">Transaction Type</label>
+                        <select class="form-select" id="type" name="type" required>
+                            <option value="income" {% if transaction.type == 'income' %}selected{% endif %}>Income</option>
+                            <option value="expense" {% if transaction.type == 'expense' %}selected{% endif %}>Expense</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">Amount</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input type="number" class="form-control" id="amount" name="amount"
+                                   value="{{ "%.2f"|format(transaction.amount) }}" step="0.01" min="0" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="Salary" {% if transaction.category == 'Salary' %}selected{% endif %}>Salary</option>
+                            <option value="Bonus" {% if transaction.category == 'Bonus' %}selected{% endif %}>Bonus</option>
+                            <option value="Food" {% if transaction.category == 'Food' %}selected{% endif %}>Food</option>
+                            <option value="Transportation" {% if transaction.category == 'Transportation' %}selected{% endif %}>Transportation</option>
+                            <option value="Housing" {% if transaction.category == 'Housing' %}selected{% endif %}>Housing</option>
+                            <option value="Entertainment" {% if transaction.category == 'Entertainment' %}selected{% endif %}>Entertainment</option>
+                            <option value="Utilities" {% if transaction.category == 'Utilities' %}selected{% endif %}>Utilities</option>
+                            <option value="Healthcare" {% if transaction.category == 'Healthcare' %}selected{% endif %}>Healthcare</option>
+                            <option value="Other" {% if transaction.category == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3">{{ transaction.description }}</textarea>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('transactions.list_transactions') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">Update Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+flask
+flask-sqlalchemy
+flask-login
+flask-bcrypt
+flask-wtf
+mysql-connector-python
+python-dotenv
+plotly
+pandas
+openpyxl==3.1.2
+email-validator

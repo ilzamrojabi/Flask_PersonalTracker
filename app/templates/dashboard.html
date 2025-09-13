@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Income</h5>
+                <p class="card-text h4">${{ "%.2f"|format(income) }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Expenses</h5>
+                <p class="card-text h4">${{ "%.2f"|format(expenses) }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Balance</h5>
+                <p class="card-text h4">${{ "%.2f"|format(balance) }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Expenses by Category - {{ month_name }} {{ year }}</h5>
+            </div>
+            <div class="card-body">
+                {% if expense_plot %}
+                    {{ expense_plot|safe }}
+                {% else %}
+                    <p>No expense data available for this period.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Monthly Trend</h5>
+            </div>
+            <div class="card-body">
+                {% if trend_plot %}
+                    {{ trend_plot|safe }}
+                {% else %}
+                    <p>No transaction data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-grid gap-2 d-md-flex justify-content-md-end">
+    <a href="{{ url_for('transactions.add_transaction') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add Transaction
+    </a>
+</div>
+{% endblock %}
